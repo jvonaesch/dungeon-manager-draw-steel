@@ -44,8 +44,14 @@
           "action": "Main action",
           "distance": "Melee 1",
           "target": "Two creatures",
-          "characteristics": ["agility"],
-          "tiers": ["4 damage", "7 damage", "10 damage; push 2"]
+          "characteristics": [
+            "agility"
+          ],
+          "tiers": [
+            "4 damage",
+            "7 damage",
+            "10 damage; push 2"
+          ]
         },
         {
           "name": "Get 'Em, You Lot!",
@@ -70,8 +76,14 @@
           "action": "Villain action",
           "distance": "3 burst",
           "target": "Each enemy in the area",
-          "characteristics": ["might"],
-          "tiers": ["3 damage", "5 damage; push 2", "7 damage; push 3, **Prone**"],
+          "characteristics": [
+            "might"
+          ],
+          "tiers": [
+            "3 damage",
+            "5 damage; push 2",
+            "7 damage; push 3, **Prone**"
+          ],
           "effect": "Gribblesnout kicks the throne apart; its wheels roll through the hall."
         }
       ]

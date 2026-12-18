@@ -30,7 +30,10 @@
     "alchemy": 1,
     "eavesdrop": 1
   },
-  "proficiencies": ["Caelian", "Szetch (goblin)"],
+  "proficiencies": [
+    "Caelian",
+    "Szetch (goblin)"
+  ],
   "features": [
     {
       "name": "Shadowmeld",
@@ -69,8 +72,14 @@
           "action": "Main action",
           "distance": "Ranged 10",
           "target": "One creature or object",
-          "characteristics": ["reason"],
-          "tiers": ["2 fire damage", "4 fire damage", "6 fire damage; push 2"]
+          "characteristics": [
+            "reason"
+          ],
+          "tiers": [
+            "2 fire damage",
+            "4 fire damage",
+            "6 fire damage; push 2"
+          ]
         },
         {
           "name": "Goblin Gamble",
@@ -79,8 +88,14 @@
           "action": "Main action",
           "distance": "3 cube within 10",
           "target": "Each enemy in the area",
-          "characteristics": ["reason"],
-          "tiers": ["2 fire damage", "4 fire damage", "6 fire damage; each target is **Slowed** (save ends)"],
+          "characteristics": [
+            "reason"
+          ],
+          "tiers": [
+            "2 fire damage",
+            "4 fire damage",
+            "6 fire damage; each target is **Slowed** (save ends)"
+          ],
           "effect": "After the damage, roll the sparks (`dice: 1d6 | Goblin Gamble sparks`) and apply the result.\n\n![[warren-cards#Goblin Gamble sparks]]"
         },
         {
@@ -89,8 +104,14 @@
           "action": "Maneuver",
           "distance": "Ranged 5",
           "target": "One creature",
-          "characteristics": ["reason"],
-          "tiers": ["Slide 1", "Slide 2", "Slide 3; the target is **Restrained** until the end of its next turn"]
+          "characteristics": [
+            "reason"
+          ],
+          "tiers": [
+            "Slide 1",
+            "Slide 2",
+            "Slide 3; the target is **Restrained** until the end of its next turn"
+          ]
         }
       ]
     }

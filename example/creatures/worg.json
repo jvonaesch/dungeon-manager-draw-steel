@@ -40,8 +40,14 @@
           "action": "Main action",
           "distance": "Melee 1",
           "target": "One creature",
-          "characteristics": ["might"],
-          "tiers": ["4 damage", "7 damage", "10 damage; **Prone**"]
+          "characteristics": [
+            "might"
+          ],
+          "tiers": [
+            "4 damage",
+            "7 damage",
+            "10 damage; **Prone**"
+          ]
         },
         {
           "name": "Howl",
@@ -50,8 +56,14 @@
           "action": "Maneuver",
           "distance": "3 burst",
           "target": "Each enemy in the area",
-          "characteristics": ["presence"],
-          "tiers": ["No effect", "**Frightened** (save ends)", "**Frightened** (save ends); the worg shifts 2"]
+          "characteristics": [
+            "presence"
+          ],
+          "tiers": [
+            "No effect",
+            "**Frightened** (save ends)",
+            "**Frightened** (save ends); the worg shifts 2"
+          ]
         },
         {
           "name": "Lunge",

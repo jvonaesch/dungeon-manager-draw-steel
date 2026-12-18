@@ -31,7 +31,10 @@
     "endurance": 1,
     "strategy": 1
   },
-  "proficiencies": ["Caelian", "Zaliac"],
+  "proficiencies": [
+    "Caelian",
+    "Zaliac"
+  ],
   "features": [
     {
       "name": "Grounded",
@@ -70,8 +73,14 @@
           "action": "Main action",
           "distance": "Melee 1",
           "target": "One creature",
-          "characteristics": ["might"],
-          "tiers": ["3 damage", "6 damage", "9 damage; push 1"]
+          "characteristics": [
+            "might"
+          ],
+          "tiers": [
+            "3 damage",
+            "6 damage",
+            "9 damage; push 1"
+          ]
         },
         {
           "name": "Hold the Line!",
@@ -80,8 +89,14 @@
           "action": "Main action",
           "distance": "Melee 1",
           "target": "One creature",
-          "characteristics": ["might"],
-          "tiers": ["4 damage", "7 damage; one ally within 5 can shift 2", "10 damage; each ally within 5 can shift 2"]
+          "characteristics": [
+            "might"
+          ],
+          "tiers": [
+            "4 damage",
+            "7 damage; one ally within 5 can shift 2",
+            "10 damage; each ally within 5 can shift 2"
+          ]
         },
         {
           "name": "Covering Shove",
@@ -89,8 +104,14 @@
           "action": "Triggered action",
           "distance": "Melee 1",
           "target": "One enemy",
-          "characteristics": ["might"],
-          "tiers": ["Push 1", "Push 2", "Push 3; the target is **Prone**"],
+          "characteristics": [
+            "might"
+          ],
+          "tiers": [
+            "Push 1",
+            "Push 2",
+            "Push 3; the target is **Prone**"
+          ],
           "effect": "**Trigger:** an enemy within reach moves next to an ally."
         }
       ]
