@@ -1,12 +1,12 @@
 # Draw Steel for Dungeon Manager
 
-An experimental extension for [Dungeon Manager](https://github.com/jvonaesch/DungeonManager) that adds the **Draw Steel** game system: characteristics, tests and power rolls on 2d10 with tiers, edges and banes, stamina and recoveries, heroic resources, the respite, and an **example campaign** (*The Goblin Warren*, three level 1 heroes). The rules are described in [DOCS.md](DOCS.md).
+An experimental extension for [Dungeon Manager](https://github.com/jvonaesch/DungeonManager) that adds the **Draw Steel** game system: characteristics, tests and power rolls on 2d10 with tiers, edges and banes, stamina and recoveries, heroic resources, the respite, and an **example campaign** (_The Goblin Warren_, three level 1 heroes). The rules are described in [DOCS.md](DOCS.md).
 
 ## Use it
 
 1. Download `draw-steel-<version>.dmext` from the [Releases](../../releases) page.
 2. In Dungeon Manager open **Settings → App → Extensions → Import extension…**, pick the file and confirm. (The extension is code that runs inside the app: import it only from sources you trust.)
-3. Turn on *Enable experimental features* (App tab). Choose **Draw Steel** as the game system in *Settings → Play*, or open **Try the Draw Steel example** in the campaign picker.
+3. Turn on _Enable experimental features_ (App tab). Choose **Draw Steel** as the game system in _Settings → Play_, or open **Try the Draw Steel example** in the campaign picker.
 
 Dungeon Manager is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.
 
