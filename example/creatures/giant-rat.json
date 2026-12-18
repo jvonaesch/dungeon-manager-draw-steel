@@ -1,0 +1,49 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "creature",
+  "name": "Giant Rat",
+  "system": "drawsteel",
+  "attributes": {
+    "might": -2,
+    "agility": 2,
+    "reason": -4,
+    "intuition": 1,
+    "presence": -3
+  },
+  "speed": 5,
+  "hitPoints": {
+    "current": 3,
+    "max": 3,
+    "temp": 0
+  },
+  "features": [
+    {
+      "name": "Swarming",
+      "description": "A rat gets an edge on strikes against a creature another rat is next to."
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "level": 1,
+      "organization": "Minion",
+      "role": "Ambusher",
+      "keywords": "Animal",
+      "ev": 3,
+      "size": "1T",
+      "stability": 0,
+      "freeStrike": 1,
+      "abilities": [
+        {
+          "name": "Filthy Bite",
+          "keywords": "Melee, Strike",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "One creature",
+          "characteristics": ["agility"],
+          "tiers": ["1 damage", "2 damage", "3 damage; **Bleeding** (save ends)"]
+        }
+      ]
+    }
+  }
+}

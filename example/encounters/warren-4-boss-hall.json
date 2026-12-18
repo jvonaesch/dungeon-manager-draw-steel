@@ -1,0 +1,122 @@
+{
+  "type": "initiative",
+  "version": 1,
+  "name": "Warren 4: Boss Hall",
+  "round": 1,
+  "currentTurn": 0,
+  "participants": [
+    {
+      "id": "aria-windrunner",
+      "name": "Aria Windrunner",
+      "statSheet": "characters/aria-windrunner.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 18,
+        "max": 18,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "snik-bramblefoot",
+      "name": "Snik Bramblefoot",
+      "statSheet": "characters/snik-bramblefoot.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 15,
+        "max": 15,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "dunnock-ironhide",
+      "name": "Dunnock Ironhide",
+      "statSheet": "characters/dunnock-ironhide.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 21,
+        "max": 21,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "gribblesnout",
+      "name": "Gribblesnout",
+      "statSheet": "creatures/goblin-boss.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 50,
+        "max": 50,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "guard-1",
+      "name": "Goblin Warrior 1",
+      "statSheet": "creatures/goblin-warrior.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 4,
+        "max": 4,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "guard-2",
+      "name": "Goblin Warrior 2",
+      "statSheet": "creatures/goblin-warrior.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 4,
+        "max": 4,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "guard-3",
+      "name": "Goblin Warrior 3",
+      "statSheet": "creatures/goblin-warrior.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 4,
+        "max": 4,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "guard-4",
+      "name": "Goblin Warrior 4",
+      "statSheet": "creatures/goblin-warrior.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 4,
+        "max": 4,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    }
+  ],
+  "notes": "Gribblesnout talks first. Malice: the Director gains 3 + the round number each round."
+}

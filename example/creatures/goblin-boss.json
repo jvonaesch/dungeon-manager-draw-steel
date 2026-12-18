@@ -1,0 +1,81 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "creature",
+  "name": "Gribblesnout, Goblin Boss",
+  "system": "drawsteel",
+  "attributes": {
+    "might": 1,
+    "agility": 2,
+    "reason": 1,
+    "intuition": 0,
+    "presence": 2
+  },
+  "speed": 6,
+  "hitPoints": {
+    "current": 50,
+    "max": 50,
+    "temp": 0
+  },
+  "features": [
+    {
+      "name": "End Effect",
+      "description": "At the end of his turn Gribblesnout can take 5 damage to end one effect on him that a save can end."
+    },
+    {
+      "name": "The Magnificent",
+      "description": "While at least one goblin ally is within 5, Gribblesnout's strikes get an edge."
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "level": 2,
+      "organization": "Leader",
+      "role": "Support",
+      "keywords": "Goblin, Humanoid",
+      "ev": 24,
+      "size": "1S",
+      "stability": 1,
+      "freeStrike": 4,
+      "abilities": [
+        {
+          "name": "Cart-Wheel Cleaver",
+          "keywords": "Melee, Strike, Weapon",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "Two creatures",
+          "characteristics": ["agility"],
+          "tiers": ["4 damage", "7 damage", "10 damage; push 2"]
+        },
+        {
+          "name": "Get 'Em, You Lot!",
+          "cost": 3,
+          "keywords": "Area",
+          "action": "Maneuver",
+          "distance": "5 burst",
+          "target": "Each ally in the area",
+          "effect": "Each target can shift 2 and make a free strike."
+        },
+        {
+          "name": "Not the Face!",
+          "keywords": "",
+          "action": "Triggered action",
+          "distance": "Melee 1",
+          "target": "One goblin ally",
+          "effect": "**Trigger:** a strike targets Gribblesnout. The goblin ally takes the strike instead."
+        },
+        {
+          "name": "Villain Action: Throne of Wheels",
+          "keywords": "Area",
+          "action": "Villain action",
+          "distance": "3 burst",
+          "target": "Each enemy in the area",
+          "characteristics": ["might"],
+          "tiers": ["3 damage", "5 damage; push 2", "7 damage; push 3, **Prone**"],
+          "effect": "Gribblesnout kicks the throne apart; its wheels roll through the hall."
+        }
+      ]
+    }
+  },
+  "notes": "Knows Snik. Tries to bargain the silver for the spellbook before he fights."
+}

@@ -1,0 +1,108 @@
+{
+  "type": "initiative",
+  "version": 1,
+  "name": "Warren 1: Rat Cellar",
+  "round": 1,
+  "currentTurn": 0,
+  "participants": [
+    {
+      "id": "aria-windrunner",
+      "name": "Aria Windrunner",
+      "statSheet": "characters/aria-windrunner.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 18,
+        "max": 18,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "snik-bramblefoot",
+      "name": "Snik Bramblefoot",
+      "statSheet": "characters/snik-bramblefoot.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 15,
+        "max": 15,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "dunnock-ironhide",
+      "name": "Dunnock Ironhide",
+      "statSheet": "characters/dunnock-ironhide.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 21,
+        "max": 21,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "rat-1",
+      "name": "Giant Rat 1",
+      "statSheet": "creatures/giant-rat.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 3,
+        "max": 3,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "rat-2",
+      "name": "Giant Rat 2",
+      "statSheet": "creatures/giant-rat.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 3,
+        "max": 3,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "rat-3",
+      "name": "Giant Rat 3",
+      "statSheet": "creatures/giant-rat.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 3,
+        "max": 3,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "rat-4",
+      "name": "Giant Rat 4",
+      "statSheet": "creatures/giant-rat.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 3,
+        "max": 3,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    }
+  ],
+  "notes": "Four rats come out of the walls on round 1, four more on round 2 if the barrels are not burned."
+}

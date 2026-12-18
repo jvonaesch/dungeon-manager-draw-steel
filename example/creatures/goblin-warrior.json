@@ -1,0 +1,62 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "creature",
+  "name": "Goblin Warrior",
+  "system": "drawsteel",
+  "attributes": {
+    "might": -1,
+    "agility": 2,
+    "reason": 0,
+    "intuition": 0,
+    "presence": -1
+  },
+  "speed": 6,
+  "hitPoints": {
+    "current": 4,
+    "max": 4,
+    "temp": 0
+  },
+  "features": [
+    {
+      "name": "Minion",
+      "description": "Minions fight as a squad. Damage spills over: a strike that drops one goblin carries the rest of its damage to the next one in reach."
+    },
+    {
+      "name": "Crafty",
+      "description": "A goblin warrior does not provoke opportunity attacks by moving."
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "level": 1,
+      "organization": "Minion",
+      "role": "Harrier",
+      "keywords": "Goblin, Humanoid",
+      "ev": 3,
+      "size": "1S",
+      "stability": 0,
+      "freeStrike": 1,
+      "abilities": [
+        {
+          "name": "Rusty Spear",
+          "keywords": "Melee, Strike, Weapon",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "One creature",
+          "characteristics": ["agility"],
+          "tiers": ["1 damage", "2 damage", "3 damage"]
+        },
+        {
+          "name": "Duck and Weave",
+          "keywords": "",
+          "action": "Maneuver",
+          "distance": "Self",
+          "target": "Self",
+          "effect": "The goblin shifts 2 and gets an edge on its next strike."
+        }
+      ]
+    }
+  },
+  "notes": "Squads of four. They shout insults in goblin and run the moment the boss falls."
+}

@@ -1,0 +1,46 @@
+# Type check, lint, test and build the extension on every push and pull request. The tests run against the real code
+# of Dungeon Manager (checked out into host/), so a change in the app that breaks the extension shows up here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      host-ref:
+        description: Branch, tag or commit of jvonaesch/DungeonManager to build against
+        default: experimental/game-systems
+
+permissions:
+  contents: read
+
+env:
+  HOST_REF: ${{ inputs.host-ref || vars.HOST_REF || 'experimental/game-systems' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jvonaesch/DungeonManager
+          ref: ${{ env.HOST_REF }}
+          path: host
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the host (Dungeon Manager) dependencies
+        run: npm ci --ignore-scripts
+        working-directory: host
+      - run: npm install --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: draw-steel-dmext
+          path: dist/*.dmext

@@ -1,0 +1,55 @@
+# Builds the extension package and attaches it to a GitHub release.
+# Release: push a tag such as v0.1.0 (or run this workflow by hand with a version). The tag's number becomes the
+# version of the package. Import the attached draw-steel-<version>.dmext in Dungeon Manager under Settings > App > Extensions.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, e.g. 0.1.0 (creates the tag if it does not exist)
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  HOST_REF: ${{ vars.HOST_REF || 'experimental/game-systems' }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jvonaesch/DungeonManager
+          ref: ${{ env.HOST_REF }}
+          path: host
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Version
+        run: |
+          raw="${{ inputs.version || github.ref_name }}"
+          echo "TAG=v${raw#v}" >> "$GITHUB_ENV"
+          echo "EXTENSION_VERSION=${raw#v}" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts
+        working-directory: host
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="dist/draw-steel-${EXTENSION_VERSION}.dmext"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$file" --clobber
+          else
+            gh release create "$TAG" "$file" --target "$GITHUB_SHA" --title "Draw Steel $TAG" \
+              --notes "Import \`draw-steel-${EXTENSION_VERSION}.dmext\` in Dungeon Manager: Settings > App > Extensions > Import extension. Experimental; needs Dungeon Manager with extension API 1."
+          fi

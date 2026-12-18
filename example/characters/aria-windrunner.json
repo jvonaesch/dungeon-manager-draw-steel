@@ -1,0 +1,101 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "character",
+  "name": "Aria Windrunner",
+  "system": "drawsteel",
+  "race": "Wode Elf",
+  "classes": [
+    {
+      "name": "Shadow",
+      "level": 1
+    }
+  ],
+  "attributes": {
+    "might": 0,
+    "agility": 2,
+    "reason": 1,
+    "intuition": 1,
+    "presence": -1
+  },
+  "speed": 7,
+  "hitPoints": {
+    "current": 18,
+    "max": 18,
+    "temp": 0
+  },
+  "skills": {
+    "hide": 1,
+    "sneak": 1,
+    "alertness": 1,
+    "track": 1,
+    "nature": 1
+  },
+  "proficiencies": ["Caelian", "Yllyric"],
+  "features": [
+    {
+      "name": "Glamor of the Wood",
+      "description": "While she is hidden or in cover, tests to find Aria take a bane.",
+      "source": "Wode Elf"
+    },
+    {
+      "name": "Insight",
+      "description": "Aria starts each fight with Insight equal to her Victories and gains **1d3** at the start of each of her turns. `dice: 1d3 | Insight`",
+      "source": "Shadow"
+    },
+    {
+      "name": "Out of Sight",
+      "description": "When Aria hides as a maneuver, she can shift 1 square first.",
+      "source": "Shadow"
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "recoveries": {
+        "max": 8,
+        "used": 0
+      },
+      "heroicResource": {
+        "name": "Insight",
+        "value": 0
+      },
+      "victories": 0,
+      "surges": 0,
+      "size": "1M",
+      "stability": 0,
+      "abilities": [
+        {
+          "name": "Twin Daggers",
+          "keywords": "Melee, Strike, Weapon",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "One creature",
+          "characteristics": ["agility"],
+          "tiers": ["3 damage", "6 damage", "9 damage"],
+          "effect": "If Aria was hidden, the target is also **Bleeding** (save ends) on tier 3."
+        },
+        {
+          "name": "Knife in the Dark",
+          "cost": 3,
+          "keywords": "Melee, Ranged, Strike, Weapon",
+          "action": "Main action",
+          "distance": "Melee 1 or ranged 5",
+          "target": "One creature",
+          "characteristics": ["agility"],
+          "tiers": ["4 damage", "7 damage", "10 damage; the target is **Dazed** (save ends)"],
+          "effect": "Aria can hide again after the strike."
+        },
+        {
+          "name": "Smoke Step",
+          "cost": 1,
+          "keywords": "Magic",
+          "action": "Maneuver",
+          "distance": "Self",
+          "target": "Self",
+          "effect": "Aria teleports up to 3 squares into an unoccupied square and is hidden until she acts."
+        }
+      ]
+    }
+  },
+  "notes": "Aria scouted the warren from the hills for two nights. She knows where the guards sleep."
+}

@@ -1,0 +1,47 @@
+{
+  "type": "party",
+  "version": 1,
+  "name": "The Party",
+  "members": [
+    {
+      "id": "aria-windrunner",
+      "name": "Aria Windrunner",
+      "statSheet": "characters/aria-windrunner.json",
+      "sync": true,
+      "hp": {
+        "current": 0,
+        "max": 0,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "snik-bramblefoot",
+      "name": "Snik Bramblefoot",
+      "statSheet": "characters/snik-bramblefoot.json",
+      "sync": true,
+      "hp": {
+        "current": 0,
+        "max": 0,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "dunnock-ironhide",
+      "name": "Dunnock Ironhide",
+      "statSheet": "characters/dunnock-ironhide.json",
+      "sync": true,
+      "hp": {
+        "current": 0,
+        "max": 0,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    }
+  ],
+  "notes": "Three level 1 heroes. Each fight won earns every hero a Victory; at a respite Victories become experience."
+}

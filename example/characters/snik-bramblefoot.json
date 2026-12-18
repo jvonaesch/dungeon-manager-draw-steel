@@ -1,0 +1,99 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "character",
+  "name": "Snik Bramblefoot",
+  "system": "drawsteel",
+  "race": "Polder",
+  "classes": [
+    {
+      "name": "Elementalist",
+      "level": 1
+    }
+  ],
+  "attributes": {
+    "might": -1,
+    "agility": 1,
+    "reason": 2,
+    "intuition": 1,
+    "presence": 0
+  },
+  "speed": 5,
+  "hitPoints": {
+    "current": 15,
+    "max": 15,
+    "temp": 0
+  },
+  "skills": {
+    "magic": 1,
+    "history": 1,
+    "alchemy": 1,
+    "eavesdrop": 1
+  },
+  "proficiencies": ["Caelian", "Szetch (goblin)"],
+  "features": [
+    {
+      "name": "Shadowmeld",
+      "description": "Snik can flatten into a shadow on a wall or floor as a maneuver; nothing can target him until he moves.",
+      "source": "Polder"
+    },
+    {
+      "name": "Essence",
+      "description": "Snik gains **2** essence at the start of each of his turns, and 1 more the first time each round a creature within 10 squares takes damage that is not untyped.",
+      "source": "Elementalist"
+    },
+    {
+      "name": "Stolen Spellbook",
+      "description": "Snik ran off with Chief Gribblesnout's spellbook. Goblins who recognise him get an edge on tests to taunt him.",
+      "source": "Background"
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "recoveries": {
+        "max": 8,
+        "used": 0
+      },
+      "heroicResource": {
+        "name": "Essence",
+        "value": 0
+      },
+      "victories": 0,
+      "surges": 0,
+      "size": "1M",
+      "stability": 0,
+      "abilities": [
+        {
+          "name": "Spark Burst",
+          "keywords": "Magic, Ranged, Strike",
+          "action": "Main action",
+          "distance": "Ranged 10",
+          "target": "One creature or object",
+          "characteristics": ["reason"],
+          "tiers": ["2 fire damage", "4 fire damage", "6 fire damage; push 2"]
+        },
+        {
+          "name": "Goblin Gamble",
+          "cost": 3,
+          "keywords": "Area, Magic",
+          "action": "Main action",
+          "distance": "3 cube within 10",
+          "target": "Each enemy in the area",
+          "characteristics": ["reason"],
+          "tiers": ["2 fire damage", "4 fire damage", "6 fire damage; each target is **Slowed** (save ends)"],
+          "effect": "After the damage, roll the sparks (`dice: 1d6 | Goblin Gamble sparks`) and apply the result.\n\n![[warren-cards#Goblin Gamble sparks]]"
+        },
+        {
+          "name": "Earthen Hand",
+          "keywords": "Magic, Ranged",
+          "action": "Maneuver",
+          "distance": "Ranged 5",
+          "target": "One creature",
+          "characteristics": ["reason"],
+          "tiers": ["Slide 1", "Slide 2", "Slide 3; the target is **Restrained** until the end of its next turn"]
+        }
+      ]
+    }
+  },
+  "notes": "Snik once washed pots for the warren's shaman. He knows the goblin passwords, if he can remember them."
+}

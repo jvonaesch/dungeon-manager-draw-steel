@@ -1,0 +1,69 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "creature",
+  "name": "Worg",
+  "system": "drawsteel",
+  "attributes": {
+    "might": 2,
+    "agility": 2,
+    "reason": -1,
+    "intuition": 1,
+    "presence": 0
+  },
+  "speed": 8,
+  "hitPoints": {
+    "current": 40,
+    "max": 40,
+    "temp": 0
+  },
+  "features": [
+    {
+      "name": "Chained",
+      "description": "While its chain holds (stamina 5) the worg cannot move more than 3 squares from the wall ring."
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "level": 2,
+      "organization": "Elite",
+      "role": "Mount",
+      "keywords": "Animal, Goblinoid ally",
+      "ev": 16,
+      "size": "2",
+      "stability": 1,
+      "freeStrike": 4,
+      "abilities": [
+        {
+          "name": "Savage Bite",
+          "keywords": "Melee, Strike",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "One creature",
+          "characteristics": ["might"],
+          "tiers": ["4 damage", "7 damage", "10 damage; **Prone**"]
+        },
+        {
+          "name": "Howl",
+          "cost": 2,
+          "keywords": "Area",
+          "action": "Maneuver",
+          "distance": "3 burst",
+          "target": "Each enemy in the area",
+          "characteristics": ["presence"],
+          "tiers": ["No effect", "**Frightened** (save ends)", "**Frightened** (save ends); the worg shifts 2"]
+        },
+        {
+          "name": "Lunge",
+          "keywords": "",
+          "action": "Triggered action",
+          "distance": "Self",
+          "target": "Self",
+          "effect": "**Trigger:** an enemy moves away from the worg. The worg shifts 2 toward it and makes a free strike."
+        }
+      ],
+      "weaknesses": "Fire 2"
+    }
+  },
+  "notes": "Gribblesnout's pet, Muncher. Throwing it the larder's ham ends the fight on a hard Presence test."
+}

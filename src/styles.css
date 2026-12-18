@@ -1,0 +1,129 @@
+/* Draw Steel sheet sections (src/sections.tsx); packaged into the .dmext file and added to the page while the extension is on. */
+
+.ds-recoveries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.ds-size-input {
+  width: 4em;
+}
+
+/* The Spend button stays on one line, level with the recovery fields. */
+.ds-recoveries__spend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Heroic resource and surges next to each other in one cell of the status row. */
+.ds-counters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 16px;
+}
+
+/* Heroic resource and surges: small counters of the same size, not stretched across the status row. */
+.sheet__status-item > .ds-status-number {
+  align-self: flex-start;
+}
+
+.ds-skills__group + .ds-skills__group {
+  margin-top: 6px;
+}
+
+.ds-skills__title {
+  margin: 0 0 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ds-abilities {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-ability {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ds-ability:last-child {
+  border-bottom: none;
+}
+
+.ds-ability__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-ability__name {
+  flex: 1 1 auto;
+}
+
+.ds-ability__cost {
+  padding: 0 6px;
+  border-radius: var(--radius);
+  background: var(--color-mana-soft);
+  font-size: 0.85rem;
+}
+
+.ds-ability__keywords,
+.ds-ability__line {
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+
+.ds-ability__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-tier {
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+  gap: 6px;
+  padding: 1px 4px;
+  border-radius: var(--radius);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.ds-tier__range {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The tier the last power roll reached. */
+.ds-tier--hit {
+  background: var(--color-mana-soft);
+  outline: 1px solid var(--color-focus);
+}
+
+.ds-ability-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-ability-edit__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}

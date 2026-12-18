@@ -1,0 +1,34 @@
+# Draw Steel for Dungeon Manager
+
+An experimental extension for [Dungeon Manager](https://github.com/jvonaesch/DungeonManager) that adds the **Draw Steel** game system: characteristics, tests and power rolls on 2d10 with tiers, edges and banes, stamina and recoveries, heroic resources, the respite, and an **example campaign** (*The Goblin Warren*, three level 1 heroes). The rules are described in [DOCS.md](DOCS.md).
+
+## Use it
+
+1. Download `draw-steel-<version>.dmext` from the [Releases](../../releases) page.
+2. In Dungeon Manager open **Settings → App → Extensions → Import extension…**, pick the file and confirm. (The extension is code that runs inside the app: import it only from sources you trust.)
+3. Turn on *Enable experimental features* (App tab). Choose **Draw Steel** as the game system in *Settings → Play*, or open **Try the Draw Steel example** in the campaign picker.
+
+Dungeon Manager is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.
+
+## Develop
+
+The tests and the type check run against the real code of Dungeon Manager, which lives in `host/` (gitignored):
+
+```sh
+git clone --branch experimental/game-systems https://github.com/jvonaesch/DungeonManager host
+(cd host && npm ci --ignore-scripts)
+npm install
+npm test            # rules, sheet and example campaign tests
+npm run typecheck
+npm run build       # dist/extension.js and dist/draw-steel-<version>.dmext
+```
+
+- `src/index.ts` exports the extension; `rules.ts`, `system.ts`, `sections.tsx` hold the rules, the game system and the sheet sections; `styles.css` their styles.
+- The extension imports Dungeon Manager's building blocks only from `@dungeon-manager/host` (the host API, `src/extensions/external/hostApi.ts` in the app). The build leaves that module, `react` and `react/jsx-runtime` out; the app provides them when it runs the script.
+- `example/` is the example campaign; `scripts/package.mjs` bundles it with the script and the styles into the `.dmext` file (JSON).
+- To try a build, import `dist/draw-steel-<version>.dmext` into a running Dungeon Manager.
+
+## Workflows
+
+- **CI** (`.github/workflows/ci.yml`): format, lint, type check, tests and build on every push and pull request, against Dungeon Manager's `experimental/game-systems` branch (repository variable `HOST_REF`, or the manual run's input, changes it). The package is kept as a build artifact.
+- **Release** (`.github/workflows/release.yml`): push a tag such as `v0.1.0` (or run the workflow with a version). It tests, builds and attaches `draw-steel-0.1.0.dmext` to a GitHub release. The tag's number is the package version.

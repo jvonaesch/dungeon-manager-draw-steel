@@ -1,0 +1,62 @@
+{
+  "type": "cardIndex",
+  "version": 1,
+  "name": "Warren Cards",
+  "cards": [
+    {
+      "kind": "stat",
+      "id": "stat-boss",
+      "name": "Gribblesnout, Goblin Boss",
+      "file": "creatures/goblin-boss.json"
+    },
+    {
+      "kind": "stat",
+      "id": "stat-goblin",
+      "name": "Goblin Warrior",
+      "file": "creatures/goblin-warrior.json"
+    },
+    {
+      "kind": "stat",
+      "id": "stat-worg",
+      "name": "Worg",
+      "file": "creatures/worg.json"
+    },
+    {
+      "kind": "stat",
+      "id": "stat-rat",
+      "name": "Giant Rat",
+      "file": "creatures/giant-rat.json"
+    },
+    {
+      "kind": "table",
+      "id": "gamble",
+      "name": "Goblin Gamble sparks",
+      "rows": [
+        {
+          "id": "g1",
+          "text": "Sparks turn green: each target is **Weakened** (save ends)."
+        },
+        {
+          "id": "g2",
+          "text": "A loud bang: each target is **Dazed** until the end of Snik's next turn."
+        },
+        {
+          "id": "g3",
+          "text": "The target's hair stands on end and it glows: ability rolls against it gain an edge until the start of Snik's next turn."
+        },
+        {
+          "id": "g4",
+          "text": "A burst of soot: each target is knocked **Prone**."
+        },
+        {
+          "id": "g5",
+          "text": "Nothing extra happens, but Snik feels lucky: he gains 1 surge."
+        },
+        {
+          "id": "g6",
+          "text": "The spell backfires: Snik takes 3 damage and the gamble deals no damage."
+        }
+      ]
+    }
+  ]
+}

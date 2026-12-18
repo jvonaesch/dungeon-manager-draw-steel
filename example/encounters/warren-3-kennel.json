@@ -1,0 +1,66 @@
+{
+  "type": "initiative",
+  "version": 1,
+  "name": "Warren 3: Worg Kennel",
+  "round": 1,
+  "currentTurn": 0,
+  "participants": [
+    {
+      "id": "aria-windrunner",
+      "name": "Aria Windrunner",
+      "statSheet": "characters/aria-windrunner.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 18,
+        "max": 18,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "snik-bramblefoot",
+      "name": "Snik Bramblefoot",
+      "statSheet": "characters/snik-bramblefoot.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 15,
+        "max": 15,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "dunnock-ironhide",
+      "name": "Dunnock Ironhide",
+      "statSheet": "characters/dunnock-ironhide.json",
+      "sync": true,
+      "initiative": null,
+      "hp": {
+        "current": 21,
+        "max": 21,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    },
+    {
+      "id": "worg",
+      "name": "Muncher the Worg",
+      "statSheet": "creatures/worg.json",
+      "sync": false,
+      "initiative": null,
+      "hp": {
+        "current": 40,
+        "max": 40,
+        "temp": 0
+      },
+      "statusEffects": [],
+      "concentration": null
+    }
+  ],
+  "notes": "The chain (stamina 5) holds the worg near the wall. Feeding it the ham from the larder ends the fight."
+}

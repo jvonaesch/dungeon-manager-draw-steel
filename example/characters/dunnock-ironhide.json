@@ -1,0 +1,100 @@
+{
+  "type": "statSheet",
+  "version": 1,
+  "kind": "character",
+  "name": "Dunnock Ironhide",
+  "system": "drawsteel",
+  "race": "Dwarf",
+  "classes": [
+    {
+      "name": "Tactician",
+      "level": 1
+    }
+  ],
+  "attributes": {
+    "might": 2,
+    "agility": 0,
+    "reason": 1,
+    "intuition": 1,
+    "presence": 0
+  },
+  "speed": 5,
+  "hitPoints": {
+    "current": 21,
+    "max": 21,
+    "temp": 0
+  },
+  "skills": {
+    "lead": 1,
+    "intimidate": 1,
+    "blacksmithing": 1,
+    "endurance": 1,
+    "strategy": 1
+  },
+  "proficiencies": ["Caelian", "Zaliac"],
+  "features": [
+    {
+      "name": "Grounded",
+      "description": "Dunnock's stability is 1 higher (included).",
+      "source": "Dwarf"
+    },
+    {
+      "name": "Focus",
+      "description": "Dunnock gains **2** focus at the start of each of his turns, and 1 more the first time each round an ally marked target is hit.",
+      "source": "Tactician"
+    },
+    {
+      "name": "Mark",
+      "description": "As a maneuver Dunnock marks one enemy he can see. Allies' strikes against a marked enemy deal 1 extra damage.",
+      "source": "Tactician"
+    }
+  ],
+  "ext": {
+    "drawsteel": {
+      "recoveries": {
+        "max": 10,
+        "used": 0
+      },
+      "heroicResource": {
+        "name": "Focus",
+        "value": 0
+      },
+      "victories": 0,
+      "surges": 0,
+      "size": "1M",
+      "stability": 1,
+      "abilities": [
+        {
+          "name": "Shield and Hammer",
+          "keywords": "Melee, Strike, Weapon",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "One creature",
+          "characteristics": ["might"],
+          "tiers": ["3 damage", "6 damage", "9 damage; push 1"]
+        },
+        {
+          "name": "Hold the Line!",
+          "cost": 3,
+          "keywords": "Melee, Weapon",
+          "action": "Main action",
+          "distance": "Melee 1",
+          "target": "One creature",
+          "characteristics": ["might"],
+          "tiers": ["4 damage", "7 damage; one ally within 5 can shift 2", "10 damage; each ally within 5 can shift 2"]
+        },
+        {
+          "name": "Covering Shove",
+          "keywords": "Melee, Weapon",
+          "action": "Triggered action",
+          "distance": "Melee 1",
+          "target": "One enemy",
+          "characteristics": ["might"],
+          "tiers": ["Push 1", "Push 2", "Push 3; the target is **Prone**"],
+          "effect": "**Trigger:** an enemy within reach moves next to an ally."
+        }
+      ]
+    }
+  },
+  "notes": "Dunnock lost his grandfather's hammer to the goblins. He wants it back more than the silver."
+}
