@@ -7,13 +7,13 @@ The goblin warren adventure for **three level 1 heroes**, played with the Draw S
 
 ## Where everything is
 
-| What                        | Where                            |
-| --------------------------- | -------------------------------- |
-| The adventure, room by room | [[The Goblin Warren]]            |
-| The one-page summary        | [[DM Summary]]                   |
-| The heroes                  | [[the-party]] ([[aria-windrunner | Aria]], [[snik-bramblefoot | Snik]], [[dunnock-ironhide | Dunnock]]) |
-| The first fight             | [[goblin-ambush]]                |
-| The monsters as quick cards | [[warren-cards]]                 |
+| What                        | Where                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| The adventure, room by room | [[The Goblin Warren]]                                                           |
+| The one-page summary        | [[DM Summary]]                                                                  |
+| The heroes                  | [[the-party]] ([[aria-windrunner]], [[snik-bramblefoot]], [[dunnock-ironhide]]) |
+| The first fight             | [[goblin-ambush]]                                                               |
+| The monsters as quick cards | [[warren-cards]]                                                                |
 
 ## Five things to try
 
