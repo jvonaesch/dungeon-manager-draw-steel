@@ -31,7 +31,10 @@
     "track": 1,
     "nature": 1
   },
-  "proficiencies": ["Caelian", "Yllyric"],
+  "proficiencies": [
+    "Caelian",
+    "Yllyric"
+  ],
   "features": [
     {
       "name": "Glamor of the Wood",
@@ -70,8 +73,14 @@
           "action": "Main action",
           "distance": "Melee 1",
           "target": "One creature",
-          "characteristics": ["agility"],
-          "tiers": ["3 damage", "6 damage", "9 damage"],
+          "characteristics": [
+            "agility"
+          ],
+          "tiers": [
+            "3 damage",
+            "6 damage",
+            "9 damage"
+          ],
           "effect": "If Aria was hidden, the target is also **Bleeding** (save ends) on tier 3."
         },
         {
@@ -81,8 +90,14 @@
           "action": "Main action",
           "distance": "Melee 1 or ranged 5",
           "target": "One creature",
-          "characteristics": ["agility"],
-          "tiers": ["4 damage", "7 damage", "10 damage; the target is **Dazed** (save ends)"],
+          "characteristics": [
+            "agility"
+          ],
+          "tiers": [
+            "4 damage",
+            "7 damage",
+            "10 damage; the target is **Dazed** (save ends)"
+          ],
           "effect": "Aria can hide again after the strike."
         },
         {

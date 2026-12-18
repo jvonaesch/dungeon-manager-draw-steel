@@ -40,8 +40,14 @@
           "action": "Main action",
           "distance": "Melee 1",
           "target": "One creature",
-          "characteristics": ["agility"],
-          "tiers": ["1 damage", "2 damage", "3 damage; **Bleeding** (save ends)"]
+          "characteristics": [
+            "agility"
+          ],
+          "tiers": [
+            "1 damage",
+            "2 damage",
+            "3 damage; **Bleeding** (save ends)"
+          ]
         }
       ]
     }
