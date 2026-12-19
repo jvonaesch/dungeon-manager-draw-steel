@@ -10,6 +10,10 @@ An experimental extension for [Dungeon Manager](https://github.com/jvonaesch/Dun
 
 Dungeon Manager is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.
 
+## Steel Compendium
+
+The extension adds the Steel Compendium as a creature source: _From Steel Compendium…_ in the initiative and party add cards searches the monsters of the [Draw Steel bestiary data](https://github.com/SteelCompendium/data-bestiary-json) (listed with one GitHub API request, cached for a day, each creature fetched on demand) and creates creature sheets. Under _Source settings and files_ in that dialog you can change the repository, branch and folders, keep icons, add a source note, or import downloaded JSON stat block files when GitHub cannot be reached. Content is under the DRAW STEEL Creator License; the dialog shows the notice. Needs a Dungeon Manager version with creature sources (`src/compendium.ts` holds the parser; `src/test/fixtures` are real stat blocks for the tests).
+
 ## Develop
 
 The tests and the type check run against the real code of Dungeon Manager, which lives in `host/` (gitignored):
