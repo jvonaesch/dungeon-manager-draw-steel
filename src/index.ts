@@ -1,4 +1,5 @@
 import type { Extension } from '@dungeon-manager/host';
+import { steelCompendiumSource } from './compendium';
 import { DRAW_STEEL } from './rules';
 import { DRAW_STEEL_SECTIONS } from './sections';
 import { drawSteelSystem } from './system';
@@ -16,6 +17,7 @@ const drawSteelExtension: Extension = {
     'Dungeon Manager is an independent product published under the DRAW STEEL Creator License and is not affiliated with MCDM Productions, LLC. DRAW STEEL © 2024 MCDM Productions, LLC.',
   systems: [drawSteelSystem],
   sections: DRAW_STEEL_SECTIONS,
+  creatureSources: [steelCompendiumSource],
 };
 
 // The app reads `default` from the bundle (see docs/concepts/External Extensions.md in Dungeon Manager).
