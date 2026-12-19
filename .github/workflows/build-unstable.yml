@@ -1,0 +1,41 @@
+# Builds the extension package as version "unstable" and keeps it as a build artifact. Nothing is tagged or released,
+# so this is for testing a branch by hand: run it from the Actions tab, download draw-steel-unstable.dmext and import
+# it in Dungeon Manager under Settings > App > Extensions.
+name: Build unstable
+
+on:
+  workflow_dispatch:
+    inputs:
+      host-ref:
+        description: Branch, tag or commit of jvonaesch/DungeonManager to build against
+        default: experimental/game-systems
+
+permissions:
+  contents: read
+
+env:
+  HOST_REF: ${{ inputs.host-ref || vars.HOST_REF || 'experimental/game-systems' }}
+  EXTENSION_VERSION: unstable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: jvonaesch/DungeonManager
+          ref: ${{ env.HOST_REF }}
+          path: host
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: host
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: draw-steel-unstable
+          path: dist/draw-steel-unstable.dmext
+          if-no-files-found: error
