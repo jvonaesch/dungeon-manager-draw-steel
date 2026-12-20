@@ -36,6 +36,6 @@ jobs:
       - run: npm run build
       - uses: actions/upload-artifact@v7
         with:
-          name: draw-steel-unstable
+          archive: false
           path: dist/draw-steel-unstable.dmext
           if-no-files-found: error
