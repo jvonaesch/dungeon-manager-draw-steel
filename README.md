@@ -14,6 +14,8 @@ Dungeon Manager is an independent product published under the DRAW STEEL Creator
 
 The extension adds the Steel Compendium as a creature source: _From Steel Compendium…_ in the initiative and party add cards, and _Search Steel Compendium_ in the library's stat sheets, search the monsters of the [Draw Steel bestiary data](https://github.com/SteelCompendium/data-bestiary-json) and create creature sheets. On first use Dungeon Manager asks whether to download the standard data (every stat block, once: one GitHub API request for the list, then each file from raw.githubusercontent.com, `downloadCompendium()`, the source's `download`) or to import JSON stat block files by hand; either way the creatures are kept on the device and searched there. _Settings → Extensions_ (the Draw Steel card) and _Source settings and data_ in the search update, import or remove them, and change the repository, branch and folders, keep icons or add a source note. Content is under the DRAW STEEL Creator License; the dialog shows the notice. Needs a Dungeon Manager version with creature sources (`src/compendium.ts` holds the parser; `src/test/fixtures` are real stat blocks for the tests).
 
+The library's _Features_ and _Items_ get _Search Steel Compendium_ too: features, abilities, traits and perks (as feature cards) and treasures (as items) from [`data-unified`](https://github.com/SteelCompendium/data-unified). That repository is too large for one GitHub file list, so `src/librarySource.ts` reads its index files (`en/unified/md/_index/<type>.md`, cached for a day) and loads each entry's JSON when it is shown, all from raw.githubusercontent.com.
+
 ## Develop
 
 The tests and the type check run against the real code of Dungeon Manager, which lives in `host/` (gitignored):

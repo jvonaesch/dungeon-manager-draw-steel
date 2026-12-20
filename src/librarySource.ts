@@ -3,8 +3,8 @@ import type { LibraryHit, LibrarySource, LibrarySourceKind } from '@dungeon-mana
 /**
  * The Steel Compendium as a library source: its features, abilities and perks (as feature cards) and its treasures (as
  * items), read from SteelCompendium/data-unified, `en/unified/json/{feature,perk,treasure}/…`, under the DRAW STEEL
- * Creator License. Like the bestiary (compendium.ts): one GitHub API request lists the files (cached for a day), and an
- * entry is loaded from raw.githubusercontent.com when it is shown.
+ * Creator License. The compendium's index files list the entries (cached for a day), and an entry is loaded from
+ * raw.githubusercontent.com when it is shown.
  */
 
 const REPO = 'SteelCompendium/data-unified';
@@ -18,65 +18,71 @@ const asText = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 
 export interface LibraryFile {
   path: string;
-  /** The name from the file name (`barbed-tail` becomes `Barbed Tail`); the file has the real one. */
   name: string;
   /** Where it is, e.g. `trait · devil`. */
   summary: string;
 }
 
-const KIND_FOLDERS: Record<LibrarySourceKind, string[]> = {
-  features: ['feature', 'perk'],
+/** The index files (`en/unified/md/_index/<type>.md`) that list each kind. */
+const KIND_INDEXES: Record<LibrarySourceKind, string[]> = {
+  features: ['feature', 'ability', 'trait', 'perk'],
   items: ['treasure'],
 };
 
-const titleCase = (slug: string) => slug.replace(/-/g, ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase());
-
-/** The files of a tree (the `tree` array of the GitHub trees API) that hold features and items, by kind. */
-export function filesOfTree(tree: unknown): Record<LibrarySourceKind, LibraryFile[]> {
-  const result: Record<LibrarySourceKind, LibraryFile[]> = { features: [], items: [] };
-  if (!Array.isArray(tree)) return result;
-  for (const item of tree) {
-    const path = isRecord(item) && item.type === 'blob' ? asText(item.path) : '';
-    if (!path.startsWith(ROOT) || !path.endsWith('.json')) continue;
-    const parts = path.slice(ROOT.length).split('/');
-    const kind = (Object.keys(KIND_FOLDERS) as LibrarySourceKind[]).find((k) => KIND_FOLDERS[k].includes(parts[0]));
-    if (!kind) continue;
-    result[kind].push({
-      path,
-      name: titleCase(parts[parts.length - 1].replace(/\.json$/, '')),
+/**
+ * The entries of an index file of the compendium: a Markdown list of links, `- [Black Ash Dart](../treasure/1st-echelon
+ * /consumable/black-ash-dart.md)`. Each becomes the path of its JSON file and a summary from its folders.
+ */
+export function filesOfIndex(markdown: string): LibraryFile[] {
+  const files: LibraryFile[] = [];
+  for (const match of markdown.matchAll(/^\s*[-*]\s+\[(.+)\]\(\.\.\/([^)\s]+)\.md\)\s*$/gm)) {
+    const name = match[1].trim().replace(/^"(.*)"$/, '$1');
+    const relative = decodeURIComponent(match[2]);
+    const parts = relative.split('/');
+    files.push({
+      path: `${ROOT}${relative}.json`,
+      name,
       summary: parts.slice(parts[0] === 'perk' ? 0 : 1, -1).join(' · ') || parts[0],
     });
   }
-  for (const k of Object.keys(result) as LibrarySourceKind[])
-    result[k].sort((a, b) => a.name.localeCompare(b.name) || a.path.localeCompare(b.path));
-  return result;
+  return files;
 }
 
 type Fetch = (url: string, signal?: AbortSignal) => Promise<Response>;
 const defaultFetch: Fetch = (url, signal) => fetch(url, { signal });
 
-const CACHE_KEY = `drawsteel-library:${REPO}@${BRANCH}`;
+const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`;
+const CACHE_KEY = `drawsteel-library-index:${REPO}@${BRANCH}`;
 const CACHE_MS = 86_400_000;
-let index: Promise<Record<LibrarySourceKind, LibraryFile[]>> | undefined;
+const indexes: Partial<Record<LibrarySourceKind, Promise<LibraryFile[]>>> = {};
 
-async function fetchIndex(fetcher: Fetch, signal?: AbortSignal) {
+/**
+ * The entries of a kind, from the compendium's index files on raw.githubusercontent.com (no API limit; the GitHub
+ * file list of this repository is too large and cut off). Cached for a day.
+ */
+async function fetchIndex(kind: LibrarySourceKind, fetcher: Fetch, signal?: AbortSignal): Promise<LibraryFile[]> {
+  const key = `${CACHE_KEY}:${kind}`;
   try {
-    const stored = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null') as {
-      at: number;
-      files: Record<LibrarySourceKind, LibraryFile[]>;
-    } | null;
-    if (stored && Date.now() - stored.at < CACHE_MS && stored.files.features?.length) return stored.files;
+    const stored = JSON.parse(localStorage.getItem(key) ?? 'null') as { at: number; files: LibraryFile[] } | null;
+    if (stored && Date.now() - stored.at < CACHE_MS && stored.files.length) return stored.files;
   } catch {
     // No stored copy.
   }
-  const response = await fetcher(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`, signal);
-  if (response.status === 403 || response.status === 429)
-    throw new Error('GitHub allows only a few list requests per hour without an account; try again later');
-  if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${REPO}`);
-  const files = filesOfTree(((await response.json()) as Json).tree);
-  if (!files.features.length && !files.items.length) throw new Error(`no features or treasures found in ${REPO}`);
+  const lists = await Promise.all(
+    KIND_INDEXES[kind].map(async (type) => {
+      const response = await fetcher(`${RAW}en/unified/md/_index/${type}.md`, signal);
+      if (!response.ok) throw new Error(`GitHub answered ${response.status} for the ${type} index of ${REPO}`);
+      return filesOfIndex(await response.text());
+    }),
+  );
+  const seen = new Set<string>();
+  const files = lists
+    .flat()
+    .filter((f) => !seen.has(f.path) && !!seen.add(f.path))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.path.localeCompare(b.path));
+  if (!files.length) throw new Error(`no ${kind === 'items' ? 'treasures' : 'features'} found in ${REPO}`);
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), files }));
+    localStorage.setItem(key, JSON.stringify({ at: Date.now(), files }));
   } catch {
     // Too large or not allowed: fetched again next time.
   }
@@ -89,20 +95,20 @@ export async function searchLibrary(
   signal?: AbortSignal,
   fetcher: Fetch = defaultFetch,
 ): Promise<LibraryHit[]> {
+  let index = indexes[kind];
   if (!index) {
-    index = fetchIndex(fetcher, signal);
+    index = indexes[kind] = fetchIndex(kind, fetcher, signal);
     // A failed or aborted request is tried again on the next search.
-    index.catch(() => (index = undefined));
+    index.catch(() => delete indexes[kind]);
   }
   const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return (await index)[kind]
+  return (await index)
     .filter((f) => words.every((w) => `${f.name} ${f.summary}`.toLocaleLowerCase().includes(w)))
-    .slice(0, 50)
     .map((f) => ({ key: f.path, name: f.name, summary: f.summary }));
 }
 
 export function clearLibraryIndex(): void {
-  index = undefined;
+  for (const kind of Object.keys(indexes) as LibrarySourceKind[]) delete indexes[kind];
 }
 
 /** `[text](scc.v1:…)` cross references become their text. */
