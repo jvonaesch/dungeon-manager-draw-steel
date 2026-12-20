@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clearLibraryIndex, entryOf, filesOfIndex, searchLibrary, stripLinks } from './librarySource';
+import { abilityOf, clearLibraryIndex, entryOf, filesOfIndex, searchLibrary, stripLinks } from './librarySource';
 
 describe('library source', () => {
   it('reads the entries of an index file', () => {
@@ -23,7 +23,7 @@ describe('library source', () => {
       {
         path: 'en/unified/json/feature/ability/troubadour/level-1/ballad-of-the-beast.json',
         name: 'Ballad of the Beast',
-        summary: 'ability · troubadour · level-1',
+        summary: 'troubadour · level-1',
       },
       { path: 'en/unified/json/perk/brawny.json', name: 'Brawny', summary: 'perk' },
     ]);
@@ -63,5 +63,31 @@ describe('library source', () => {
         keywords: ['Magic'],
       }),
     ).toMatchObject({ name: 'Dart', notes: 'Text', rarity: 'Echelon 1', tags: ['consumable', 'Magic'] });
+  });
+});
+
+describe('abilities', () => {
+  it('builds an ability of the abilities section', () => {
+    const ability = abilityOf({
+      name: 'Gasping in Pain',
+      ability_type: 'Signature',
+      usage: '[Main action](scc.v1:x/y)',
+      distance: '[Melee](scc.v1:x) 1',
+      target: 'One creature',
+      keywords: ['[Melee](scc.v1:x)', 'Weapon'],
+      effects: [
+        { roll: 'Power Roll + [Agility](scc.v1:x)', tier1: '3 damage', tier2: '5 damage', tier3: '8 damage' },
+        { name: 'Effect', effect: 'An ally gains 1 [surge](scc.v1:x).' },
+      ],
+    });
+    expect(ability).toMatchObject({
+      name: 'Gasping in Pain',
+      action: 'Main action',
+      distance: 'Melee 1',
+      keywords: 'Melee, Weapon',
+      characteristics: ['agility'],
+      tiers: ['3 damage', '5 damage', '8 damage'],
+      effect: '**Effect:** An ally gains 1 surge.',
+    });
   });
 });

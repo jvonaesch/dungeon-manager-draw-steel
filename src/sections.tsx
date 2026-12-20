@@ -1,4 +1,5 @@
 import {
+  ABILITY_DRAG_TYPE,
   AddButton,
   Card,
   Icon,
@@ -15,8 +16,9 @@ import {
   TextField,
   dice,
   formatModifier,
+  readAbilityDrag,
 } from '@dungeon-manager/host';
-import { useState } from 'react';
+import { Fragment, useRef, useState, type DragEvent } from 'react';
 import {
   CHARACTERISTICS,
   SKILL_BONUS,
@@ -337,14 +339,31 @@ function SkillsSection({ sheet, edit, showUnset, set }: SheetContext) {
   const groups = SKILL_GROUPS.map((g) => ({ ...g, skills: g.skills.filter((s) => showUnset || has(s)) })).filter(
     (g) => g.skills.length,
   );
+  const [closed, setClosed] = useState<ReadonlySet<string>>(new Set());
+  const toggleGroup = (group: string) =>
+    setClosed((s) => {
+      const next = new Set(s);
+      if (!next.delete(group)) next.add(group);
+      return next;
+    });
   return (
     <Card title="Skills">
       {!groups.length && <p className="text-muted sheet__empty">No skills</p>}
       <p className="text-muted sheet__hint">A skill adds {formatModifier(SKILL_BONUS)} to a test it applies to.</p>
       {groups.map((g) => (
         <section key={g.group} className="ds-skills__group" aria-label={g.group}>
-          <h4 className="ds-skills__title text-muted">{g.group}</h4>
-          <ul className="checks">
+          <h4 className="ds-skills__title text-muted">
+            <button
+              type="button"
+              className="ds-category__toggle"
+              aria-expanded={!closed.has(g.group)}
+              onClick={() => toggleGroup(g.group)}
+            >
+              <Icon name={closed.has(g.group) ? 'chevron-right' : 'chevron-down'} size={14} />
+              {g.group}
+            </button>
+          </h4>
+          <ul className="checks" hidden={closed.has(g.group)}>
             {g.skills.map((name) => (
               <li key={name} className="check">
                 <ProficiencyMark
@@ -368,6 +387,12 @@ function SkillsSection({ sheet, edit, showUnset, set }: SheetContext) {
   );
 }
 
+/** Drag type of an ability of the section being moved within it. */
+const ABILITY_MOVE_TYPE = 'application/x-drawsteel-ability-move';
+
+/** The category an ability is listed under: its action. */
+const categoryOf = (ability: DrawSteelAbility): string => ability.action?.trim() || 'Other';
+
 const TIER_LABELS = ['≤11', '12–16', '17+'];
 
 /**
@@ -382,92 +407,233 @@ function AbilitiesSection({ path, sheet, edit, live, who, set }: SheetContext) {
   const setAbilities = (next: DrawSteelAbility[]) => set(withDrawSteel(sheet, { abilities: next }));
   const change = (i: number, patch: Partial<DrawSteelAbility>) =>
     setAbilities(abilities.map((a, j) => (j === i ? { ...a, ...patch } : a)));
+  // Cards start collapsed (the ones opened are remembered by name); categories start open.
+  const [openCards, setOpenCards] = useState<ReadonlySet<string>>(new Set());
+  const [closedCategories, setClosedCategories] = useState<ReadonlySet<string>>(new Set());
+  const toggle = (setter: (f: (s: ReadonlySet<string>) => ReadonlySet<string>) => void, key: string) =>
+    setter((s) => {
+      const next = new Set(s);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  /**
+   * Outside edit mode the abilities are listed by category (their action: main action, maneuver, …), each collapsible.
+   * The categories keep the order of their first ability; a card's index is still its place in the stored list.
+   */
+  const grouped = !edit && abilities.length > 0;
+  const order = abilities.map((_, i) => i);
+  if (grouped) {
+    const rank = [...new Set(abilities.map(categoryOf))];
+    order.sort((a, b) => rank.indexOf(categoryOf(abilities[a])) - rank.indexOf(categoryOf(abilities[b])) || a - b);
+  }
+  // The ability being dragged to a new place, and where it would land (before or after the card under the pointer).
+  const moving = useRef<number | null>(null);
+  const [over, setOver] = useState<{ index: number; after: boolean } | null>(null);
+  const isOwn = (e: DragEvent) => moving.current !== null && e.dataTransfer.types.includes(ABILITY_MOVE_TYPE);
+  /** Abilities dragged from the library (Steel Compendium) are added; the section's own cards are moved. */
+  const dropAbility = (e: DragEvent, at: number = abilities.length) => {
+    const own = isOwn(e);
+    if (!own && !e.dataTransfer.types.includes(ABILITY_DRAG_TYPE)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setOver(null);
+    if (own) {
+      const from = moving.current!;
+      moving.current = null;
+      const rest = abilities.filter((_, j) => j !== from);
+      setRolled(null);
+      return setAbilities([
+        ...rest.slice(0, at - (from < at ? 1 : 0)),
+        abilities[from],
+        ...rest.slice(at - (from < at ? 1 : 0)),
+      ]);
+    }
+    const dragged = readAbilityDrag(e.dataTransfer.getData(ABILITY_DRAG_TYPE));
+    if (!dragged) return;
+    // `description` is only the library's preview.
+    const { description: _preview, ...ability } = dragged.ability as DrawSteelAbility & { description?: string };
+    void _preview;
+    setRolled(null);
+    setAbilities([...abilities.slice(0, at), ability, ...abilities.slice(at)]);
+  };
   return (
-    <Card title="Abilities">
-      {abilities.length === 0 && !edit && <p className="text-muted sheet__empty">No abilities</p>}
-      <ul className="ds-abilities">
-        {abilities.map((ability, i) => {
-          const bonus = powerRollBonus(sheet, ability);
-          return (
-            <li key={i} className="ds-ability">
-              {edit ? (
-                <AbilityEdit
-                  path={path}
-                  ability={ability}
-                  onChange={(patch) => change(i, patch)}
-                  onRemove={() => setAbilities(abilities.filter((_, j) => j !== i))}
-                />
-              ) : (
-                <>
-                  <div className="ds-ability__head">
-                    <strong className="ds-ability__name">
-                      <InlineMarkdown path={path} text={ability.name || 'Unnamed ability'} />
-                    </strong>
-                    {!!ability.cost && (
-                      <span className="ds-ability__cost">
-                        {ability.cost} {costName}
-                      </span>
-                    )}
-                    {bonus !== null && (
-                      <Rollable
-                        dice={dice(2, 10, bonus)}
-                        label={`${who} · ${ability.name}`}
-                        name={`${ability.name} power roll`}
-                        className="ds-ability__roll"
-                        onRolled={live ? (total) => setRolled({ index: i, tier: powerTier(total) }) : undefined}
-                        target={live ? 'Tier marked on the ability' : undefined}
-                      >
-                        2d10 {formatModifier(bonus)}
-                      </Rollable>
-                    )}
-                  </div>
-                  {ability.keywords && <p className="ds-ability__keywords text-muted">{ability.keywords}</p>}
-                  {(ability.action || ability.distance || ability.target) && (
-                    <p className="ds-ability__line">
-                      {[ability.action, ability.distance, ability.target].filter(Boolean).join(' · ')}
-                    </p>
-                  )}
-                  {ability.tiers && (
-                    <ol className="ds-ability__tiers">
-                      {ability.tiers.map((text, t) => (
-                        <li
-                          key={t}
-                          className={`ds-tier${rolled?.index === i && rolled.tier === t + 1 ? ' ds-tier--hit' : ''}`}
-                        >
-                          <span className="ds-tier__range">{TIER_LABELS[t]}</span>
-                          <InlineMarkdown path={path} text={text} />
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {ability.effect && (
-                    <MarkdownField
+    <div
+      onDragOver={(e) => {
+        if (!e.dataTransfer.types.includes(ABILITY_DRAG_TYPE) && !isOwn(e)) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+      }}
+      onDrop={(e) => dropAbility(e)}
+    >
+      <Card title="Abilities">
+        {abilities.length === 0 && !edit && <p className="text-muted sheet__empty">No abilities</p>}
+        <ul className="ds-abilities">
+          {order.map((i, position) => {
+            const ability = abilities[i];
+            const category = categoryOf(ability);
+            const firstOfCategory =
+              !grouped || position === 0 || categoryOf(abilities[order[position - 1]]) !== category;
+            const hidden = grouped && closedCategories.has(category);
+            const folded = !edit && !openCards.has(ability.name);
+            const bonus = powerRollBonus(sheet, ability);
+            const movable = abilities.length > 1;
+            const startMove = (e: DragEvent) => {
+              moving.current = i;
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData(ABILITY_MOVE_TYPE, String(i));
+              const card = (e.currentTarget as HTMLElement).closest('li');
+              if (card) e.dataTransfer.setDragImage(card, 16, 16);
+            };
+            const endMove = () => {
+              moving.current = null;
+              setOver(null);
+            };
+            // Out of edit mode the whole card is dragged; in edit mode only the handle, so that text can be selected.
+            const handle = movable ? (
+              <span
+                className={`ds-ability__handle${edit ? ' ds-ability__handle--edit' : ''}`}
+                role="img"
+                aria-label={`Drag ${ability.name || 'ability'} to reorder`}
+                title="Drag to reorder"
+                draggable={edit}
+                onDragStart={edit ? startMove : undefined}
+                onDragEnd={edit ? endMove : undefined}
+              >
+                ⠿
+              </span>
+            ) : null;
+            const heading = grouped && firstOfCategory && (
+              <li key={`category-${category}`} className="ds-category">
+                <button
+                  type="button"
+                  className="ds-category__toggle"
+                  aria-expanded={!hidden}
+                  onClick={() => toggle(setClosedCategories, category)}
+                >
+                  <Icon name={hidden ? 'chevron-right' : 'chevron-down'} size={14} />
+                  {category}
+                  <span className="text-muted"> ({abilities.filter((a) => categoryOf(a) === category).length})</span>
+                </button>
+              </li>
+            );
+            if (hidden) return heading || null;
+            return (
+              <Fragment key={i}>
+                {heading}
+                <li
+                  className="ds-ability"
+                  draggable={movable && !edit}
+                  onDragStart={movable && !edit ? startMove : undefined}
+                  onDragEnd={movable && !edit ? endMove : undefined}
+                  data-over={over?.index === i ? (over.after ? 'after' : 'before') : undefined}
+                  onDragOver={(e) => {
+                    if (!isOwn(e) && !e.dataTransfer.types.includes(ABILITY_DRAG_TYPE)) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.dataTransfer.dropEffect = isOwn(e) ? 'move' : 'copy';
+                    const box = e.currentTarget.getBoundingClientRect();
+                    const after = e.clientY > box.top + box.height / 2;
+                    setOver((cur) => (cur?.index === i && cur.after === after ? cur : { index: i, after }));
+                  }}
+                  onDragLeave={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null))
+                      setOver((cur) => (cur?.index === i ? null : cur));
+                  }}
+                  onDrop={(e) => dropAbility(e, i + (over?.index === i && over.after ? 1 : 0))}
+                >
+                  {edit && handle}
+                  {edit ? (
+                    <AbilityEdit
                       path={path}
-                      label={`${ability.name} effect`}
-                      value={ability.effect}
-                      editable={false}
-                      compact
+                      ability={ability}
+                      onChange={(patch) => change(i, patch)}
+                      onRemove={() => setAbilities(abilities.filter((_, j) => j !== i))}
                     />
+                  ) : (
+                    <>
+                      <div className="ds-ability__head">
+                        <button
+                          type="button"
+                          className="ds-ability__fold"
+                          aria-expanded={!folded}
+                          aria-label={`${folded ? 'Expand' : 'Collapse'} ${ability.name || 'ability'}`}
+                          onClick={() => toggle(setOpenCards, ability.name)}
+                        >
+                          <Icon name={folded ? 'chevron-right' : 'chevron-down'} size={14} />
+                        </button>
+                        <strong className="ds-ability__name">
+                          <InlineMarkdown path={path} text={ability.name || 'Unnamed ability'} />
+                        </strong>
+                        {!!ability.cost && (
+                          <span className="ds-ability__cost">
+                            {ability.cost} {costName}
+                          </span>
+                        )}
+                        {bonus !== null && (
+                          <Rollable
+                            dice={dice(2, 10, bonus)}
+                            label={`${who} · ${ability.name}`}
+                            name={`${ability.name} power roll`}
+                            className="ds-ability__roll"
+                            onRolled={live ? (total) => setRolled({ index: i, tier: powerTier(total) }) : undefined}
+                            target={live ? 'Tier marked on the ability' : undefined}
+                          >
+                            2d10 {formatModifier(bonus)}
+                          </Rollable>
+                        )}
+                        {handle}
+                      </div>
+                      {!folded && ability.keywords && (
+                        <p className="ds-ability__keywords text-muted">{ability.keywords}</p>
+                      )}
+                      {!folded && (ability.action || ability.distance || ability.target) && (
+                        <p className="ds-ability__line">
+                          {[ability.action, ability.distance, ability.target].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
+                      {!folded && ability.tiers && (
+                        <ol className="ds-ability__tiers">
+                          {ability.tiers.map((text, t) => (
+                            <li
+                              key={t}
+                              className={`ds-tier${rolled?.index === i && rolled.tier === t + 1 ? ' ds-tier--hit' : ''}`}
+                            >
+                              <span className="ds-tier__range">{TIER_LABELS[t]}</span>
+                              <InlineMarkdown path={path} text={text} />
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                      {!folded && ability.effect && (
+                        <MarkdownField
+                          path={path}
+                          label={`${ability.name} effect`}
+                          value={ability.effect}
+                          editable={false}
+                          compact
+                        />
+                      )}
+                    </>
                   )}
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {edit && (
-        <AddButton
-          onClick={() =>
-            setAbilities([
-              ...abilities,
-              { name: '', action: 'Main action', characteristics: ['might'], tiers: ['', '', ''] },
-            ])
-          }
-        >
-          Add ability
-        </AddButton>
-      )}
-    </Card>
+                </li>
+              </Fragment>
+            );
+          })}
+        </ul>
+        {edit && (
+          <AddButton
+            onClick={() =>
+              setAbilities([
+                ...abilities,
+                { name: '', action: 'Main action', characteristics: ['might'], tiers: ['', '', ''] },
+              ])
+            }
+          >
+            Add ability
+          </AddButton>
+        )}
+      </Card>
+    </div>
   );
 }
 

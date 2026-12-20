@@ -54,12 +54,41 @@
 }
 
 .ds-ability {
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  padding: 8px 10px;
+  cursor: grab;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface-raised);
 }
 
-.ds-ability:last-child {
-  border-bottom: none;
+/* Where a dragged ability would land. */
+.ds-ability[data-over='before'] {
+  box-shadow: 0 -3px 0 0 var(--color-accent, currentColor);
+}
+
+.ds-ability[data-over='after'] {
+  box-shadow: 0 3px 0 0 var(--color-accent, currentColor);
+}
+
+.ds-ability__handle {
+  margin-left: auto;
+  padding: 0 2px;
+  line-height: 1;
+  cursor: grab;
+  color: var(--color-text-muted, inherit);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.ds-ability__handle--edit {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+}
+
+.ds-ability__handle:hover {
+  opacity: 1;
 }
 
 .ds-ability__head {
@@ -126,4 +155,45 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+/* In edit mode the handle sits in the corner: keep the fields clear of it. */
+.ds-ability:has(.ds-ability__handle--edit) {
+  padding-right: 30px;
+}
+
+/* Collapsible categories (the action of the abilities) and cards. */
+.ds-category {
+  margin-top: 4px;
+}
+
+.ds-category__toggle,
+.ds-ability__fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ds-category__toggle {
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ds-ability__fold {
+  color: var(--color-text-muted);
+}
+
+/* A collapsed skill category (the list would otherwise keep its own display). */
+.ds-skills__group .checks[hidden] {
+  display: none;
 }
