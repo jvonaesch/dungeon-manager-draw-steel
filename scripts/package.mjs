@@ -2,8 +2,10 @@
 // Dungeon Manager imports. Run by `npm run build`; the version comes from package.json or the EXTENSION_VERSION env.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows that is `/C:/…`, which is no path.
+const root = fileURLToPath(new URL('..', import.meta.url));
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const version = (process.env.EXTENSION_VERSION || pkg.version).replace(/^v/, '');
 const API_VERSION = 1; // the host API of Dungeon Manager this is built for (src/extensions/external/package.ts)

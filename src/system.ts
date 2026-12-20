@@ -38,6 +38,7 @@ export const drawSteelSystem: GameSystem = {
     deathSaves: false,
     hitDice: false,
     currency: false,
+    spells: false,
   },
   attributes: CHARACTERISTICS.map((c) => ({ ...c, min: -5, max: 10, initial: 0 })),
   attributeScores: false,
