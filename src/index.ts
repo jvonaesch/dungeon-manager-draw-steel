@@ -1,5 +1,6 @@
 import type { Extension } from '@dungeon-manager/host';
 import { steelCompendiumSource } from './compendium';
+import { steelCompendiumLibrary } from './librarySource';
 import { DRAW_STEEL } from './rules';
 import { DRAW_STEEL_SECTIONS } from './sections';
 import { drawSteelSystem } from './system';
@@ -18,6 +19,7 @@ const drawSteelExtension: Extension = {
   systems: [drawSteelSystem],
   sections: DRAW_STEEL_SECTIONS,
   creatureSources: [steelCompendiumSource],
+  librarySources: [steelCompendiumLibrary],
 };
 
 // The app reads `default` from the bundle (see docs/concepts/External Extensions.md in Dungeon Manager).

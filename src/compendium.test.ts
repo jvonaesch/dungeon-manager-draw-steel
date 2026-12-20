@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { serializeDataFile } from '@dungeon-manager/host';
 import {
   clearCompendiumIndexes,
+  downloadCompendium,
   entriesOfTree,
   loadCompendium,
   parseCompendiumFile,
@@ -205,6 +206,31 @@ describe('searching and loading', () => {
     );
     await expect(searchCompendium('', {}, undefined, () => respond({ tree: [] }))).rejects.toThrow(/no stat blocks/);
     expect((await searchCompendium('', {}, undefined, () => respond(tree))).length).toBe(3);
+  });
+
+  it('downloads every stat block for the standard data, skipping files it cannot read', async () => {
+    const fetcher = vi.fn((url: string) =>
+      url.includes('api.github.com')
+        ? respond(tree)
+        : url.includes('Zombie')
+          ? respond('', 404)
+          : respond(url.includes('Monarch') ? monarch : warrior),
+    );
+    const progress = vi.fn();
+    const sheets = await downloadCompendium({}, progress, undefined, fetcher);
+    expect(sheets.map((s) => s.name)).toEqual([monarch.name, warrior.name].sort());
+    expect(progress).toHaveBeenNthCalledWith(1, 0, 3);
+    expect(progress).toHaveBeenLastCalledWith(3, 3);
+    await expect(
+      downloadCompendium({}, progress, undefined, (url: string) =>
+        url.includes('api.github.com') ? respond(tree) : respond('', 500),
+      ),
+    ).rejects.toThrow(/none of the 3/);
+  });
+
+  it('offers the whole bestiary as the standard data of the source', () => {
+    const source = steelCompendium.creatureSources?.[0];
+    expect(source?.download?.from).toBe('github.com/SteelCompendium/data-bestiary-json');
   });
 });
 

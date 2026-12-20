@@ -7,8 +7,8 @@ import { CHARACTERISTICS, DRAW_STEEL } from './rules';
  * of the Draw Steel bestiary, published as one JSON file per creature in the repository
  * SteelCompendium/data-bestiary-json (`Monsters/<family>/Statblocks/<name>.json`) under the DRAW STEEL Creator
  * License. There is no bulk file or release a web page can fetch, so the list of files comes from one GitHub API
- * request (cached for a day) and a creature is loaded from raw.githubusercontent.com when chosen. The same JSON files can
- * be imported by hand when GitHub cannot be reached.
+ * request (cached for a day) and the files come from raw.githubusercontent.com. The app offers to download them all once
+ * (`download`, the standard data kept on the device); the same JSON files can be imported by hand instead.
  */
 
 export const DEFAULT_OPTIONS = {
@@ -299,6 +299,50 @@ export async function loadCompendium(
   return parseCompendiumFile(hit.key, await response.text(), options)[0];
 }
 
+/** Files downloaded at once while getting the whole bestiary (raw.githubusercontent.com has no rate limit for this). */
+const PARALLEL = 8;
+
+/**
+ * Downloads every stat block of the repository (the source's standard data): one list request, then each file from
+ * raw.githubusercontent.com, a few at a time. Files that cannot be read are skipped; it fails only when none can.
+ */
+export async function downloadCompendium(
+  options: SourceOptions,
+  onProgress: (done: number, total: number) => void,
+  signal?: AbortSignal,
+  fetcher: Fetch = (url, s) => fetch(url, { signal: s }),
+): Promise<StatSheet[]> {
+  const { repo, branch } = checkRepo(options);
+  const entries = await fetchIndex(options, fetcher, signal);
+  const sheets: StatSheet[] = [];
+  let done = 0;
+  let failed = 0;
+  let next = 0;
+  onProgress(0, entries.length);
+  const worker = async () => {
+    while (next < entries.length) {
+      if (signal?.aborted) throw new Error('Cancelled');
+      const entry = entries[next++];
+      const path = entry.path.split('/').map(encodeURIComponent).join('/');
+      try {
+        const response = await fetcher(
+          `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(branch)}/${path}`,
+          signal,
+        );
+        if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+        sheets.push(...parseCompendiumFile(entry.path, await response.text(), options));
+      } catch (e) {
+        if (signal?.aborted) throw e;
+        failed++;
+      }
+      onProgress(++done, entries.length);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(PARALLEL, entries.length) }, worker));
+  if (sheets.length === 0) throw new Error(`none of the ${failed} stat blocks could be read`);
+  return sheets.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function clearCompendiumIndexes(): void {
   indexes.clear();
 }
@@ -349,6 +393,12 @@ export const steelCompendiumSource: CreatureSource = {
       hint: 'Adds “From the Steel Compendium” and the movement types to the notes of the new stat sheet.',
     },
   ],
+  download: {
+    from: 'github.com/SteelCompendium/data-bestiary-json',
+    url: 'https://github.com/SteelCompendium/data-bestiary-json',
+    note: 'About 400 stat blocks of the Draw Steel bestiary, published by the Steel Compendium under the DRAW STEEL Creator License; it takes a minute. The Repository and Branch settings say where they come from.',
+    run: (options, onProgress, signal) => downloadCompendium(options, onProgress, signal),
+  },
   search: (query, options, signal) => searchCompendium(query, options, signal),
   load: (hit, options, signal) => loadCompendium(hit, options, signal),
   parseFile: parseCompendiumFile,
